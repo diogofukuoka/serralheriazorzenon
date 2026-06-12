@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serraria Zorzenon | Metalurgia de Alto Padrão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0c',
+                        surface: '#141416',
+                        copper: '#c5a059',
+                        gold: '#f1e0c5',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { background-color: #0a0a0c; color: #e0e0e0; overflow-x: hidden; }
+        .glass { background: rgba(20, 20, 22, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(197, 160, 89, 0.1); }
+        .text-gradient { background: linear-gradient(135deg, #c5a059 0%, #f1e0c5 50%, #c5a059 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .text-gold { background: linear-gradient(to right, #c5a059, #f1e0c5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glow-border { position: relative; }
+        .glow-border::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(to bottom right, rgba(197,160,89,0.3), rgba(0,0,0,0)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; pointer-events: none; }
+        .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; display: flex; border-top: 1px solid rgba(197, 160, 89, 0.2); border-bottom: 1px solid rgba(197, 160, 89, 0.2); }
+        .marquee-content { display: flex; animation: scrollText 30s linear infinite; }
+        @keyframes scrollText { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .bento-card { transition: all 0.3s ease; }
+        .bento-card:hover { border-color: rgba(197, 160, 89, 0.8); background-color: rgba(30, 30, 34, 0.8); }
+
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .wa-float:hover {
+            transform: scale(1.05);
+        }
+        .wa-pulse::before, .wa-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 2px solid #25d366;
+            z-index: -1;
+            animation: pulse-ripple 2s linear infinite;
+        }
+        .wa-pulse::after {
+            animation-delay: 1s;
+        }
+        @keyframes pulse-ripple {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-copper selection:text-dark">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent py-3 px-4 md:py-4 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-1.5 md:gap-4 shrink-0">
+            <img src="https://lh3.googleusercontent.com/d/1DA8Y-G9n8AKIC9rcMt-kuGuA4QLEHVZE" alt="Serraria Zorzenon Logo" class="h-10 sm:h-12 md:h-20 lg:h-24 w-auto object-contain origin-left md:scale-110" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=download&amp;id=1DA8Y-G9n8AKIC9rcMt-kuGuA4QLEHVZE';">
+            <div class="font-display text-[#e0e0e0] flex flex-row items-center uppercase shrink-0">
+                <span class="text-[8px] md:text-sm font-sans text-gray-300 tracking-[0.1em] md:tracking-[0.3em] mr-1 md:mr-2">Serraria</span>
+                <span class="text-xs sm:text-base md:text-3xl font-bold text-[#c5a059] tracking-widest drop-shadow-md">Zorzenon</span>
+            </div>
+        </div>
+        <nav class="hidden lg:flex items-center gap-6 lg:gap-8 font-sans text-[11px] uppercase tracking-widest overflow-hidden">
+            <a href="#diferenciais" class="hover:text-[#c5a059] transition-colors whitespace-nowrap">Diferenciais</a>
+            <a href="#diferenciais" class="hover:text-[#c5a059] transition-colors whitespace-nowrap">Serviços</a>
+            <a href="#prova-social" class="hover:text-[#c5a059] transition-colors whitespace-nowrap">Avaliações</a>
+            <a href="#localizacao" class="hover:text-[#c5a059] transition-colors whitespace-nowrap">Localização</a>
+        </nav>
+        <a href="#" class="px-3 py-1.5 md:px-5 md:py-2 rounded-full bg-copper text-black font-semibold text-[8px] md:text-[10px] uppercase tracking-widest hover:bg-white transition-all shrink-0 ml-2 whitespace-nowrap">
+            <span class="block sm:hidden">Orçamento</span>
+            <span class="hidden sm:block">Orçamento Exclusivo</span>
+        </a>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/70 via-dark/90 to-dark z-10"></div>
+            <!-- Welding/Architecture Background -->
+            <img src="https://images.unsplash.com/photo-1542451313056-b7c8e626645f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Metalurgia Architectural" class="w-full h-full object-cover opacity-40 scale-105" id="hero-bg">
+        </div>
+        <div class="relative z-20 max-w-5xl mx-auto flex flex-col items-center">
+            <div class="hero-badge px-4 py-1.5 rounded-full border border-[#c5a059]/30 bg-copper/5 text-copper text-[10px] uppercase tracking-[0.4em] mb-8 hidden md:block backdrop-blur-md">
+                Artesania Industrial de Alto Padrão
+            </div>
+            <h1 class="hero-text font-display text-5xl md:text-7xl lg:text-8xl leading-[1.1] text-white mb-6 tracking-wide">
+                A Arte da Metalurgia<br>
+                <span class="italic font-normal text-copper">Elevada à Perfeição.</span>
+            </h1>
+            <p class="hero-sub font-sans text-sm text-gray-400 mb-10 max-w-2xl leading-relaxed">
+                Fundindo segurança implacável com design sob medida. Projetos exclusivos que transformam aço em herança arquitetônica.
+            </p>
+            <div class="hero-btn-container flex flex-col md:flex-row gap-4">
+                <a href="#" class="group relative inline-flex items-center justify-center px-8 py-4 font-sans text-[11px] uppercase tracking-widest font-semibold text-black transition-all duration-300 bg-copper rounded-full hover:bg-white overflow-hidden scale-100 active:scale-95">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Iniciar Meu Projeto
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="https://wa.me/" class="inline-flex items-center justify-center px-8 py-4 font-sans text-[11px] uppercase tracking-widest font-medium text-white transition-all duration-300 bg-surface border border-white/10 rounded-full hover:bg-white/5">
+                    <i class="ph ph-whatsapp-logo mr-2 text-xl"></i> Falar via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="py-6 border-y border-white/5 bg-surface overflow-hidden relative">
+        <div class="marquee-container">
+            <div class="marquee-content flex gap-10 font-sans text-[10px] uppercase tracking-[0.2em] text-copper items-center items-stretch">
+                <span class="mx-5 flex items-center">• NOTA 5.0 NO GOOGLE</span>
+                <span class="mx-5 flex items-center">• PROJETOS SOB MEDIDA</span>
+                <span class="mx-5 flex items-center">• ATENDIMENTO PREMIUM</span>
+                <span class="mx-5 flex items-center">• AUTOMAÇÃO DE PONTA</span>
+                <span class="mx-5 flex items-center">• METALURGIA ARQUITETÔNICA</span>
+                <span class="mx-5 flex items-center">• NOTA 5.0 NO GOOGLE</span>
+                <span class="mx-5 flex items-center">• PROJETOS SOB MEDIDA</span>
+                <span class="mx-5 flex items-center">• ATENDIMENTO PREMIUM</span>
+                <span class="mx-5 flex items-center">• AUTOMAÇÃO DE PONTA</span>
+                <span class="mx-5 flex items-center">• METALURGIA ARQUITETÔNICA</span>
+                <span class="mx-5 flex items-center">• NOTA 5.0 NO GOOGLE</span>
+                <span class="mx-5 flex items-center">• PROJETOS SOB MEDIDA</span>
+                <span class="mx-5 flex items-center">• ATENDIMENTO PREMIUM</span>
+                <span class="mx-5 flex items-center">• AUTOMAÇÃO DE PONTA</span>
+                <span class="mx-5 flex items-center">• METALURGIA ARQUITETÔNICA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bento Grid Services -->
+    <section class="py-32 px-6 md:px-12 max-w-7xl mx-auto" id="diferenciais">
+        <div class="text-center mb-20 section-header">
+            <p class="font-sans text-[10px] uppercase tracking-[0.4em] text-copper mb-4">Excelência Forjada</p>
+            <h2 class="font-display text-4xl md:text-5xl text-white mb-6">Nossa <span class="italic font-normal text-copper">Assinatura</span></h2>
+            <p class="font-sans text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">Acabamento impecável e robustez em cada centímetro. Nossos especialistas transformam conceitos em estruturas duradouras operadas milimetricamente.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Bento 1 -->
+            <div class="bento-card glass glow-border rounded-3xl p-8 md:col-span-2 flex flex-col justify-end min-h-[380px] relative overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/d/1cpBpIpmwGlvg-dRo5uPJbKhG5Qz8gBaA" alt="Estruturas Metálicas" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-1000 group-hover:scale-105" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=download&amp;id=1cpBpIpmwGlvg-dRo5uPJbKhG5Qz8gBaA';">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-transparent"></div>
+                <div class="relative z-10">
+                    <div class="w-10 h-10 rounded-full border border-copper/30 flex items-center justify-center mb-6">
+                        <div class="w-2 h-2 rounded-full bg-copper animate-pulse"></div>
+                    </div>
+                    <h3 class="font-display text-3xl mb-3 text-white">Estruturas Metálicas</h3>
+                    <p class="font-sans text-[11px] uppercase tracking-widest opacity-60 leading-relaxed max-w-md">Fabricação e montagem de estruturas de grande porte, projetadas para excelência estética e resistência contra o tempo.</p>
+                </div>
+            </div>
+            <!-- Bento 2 -->
+            <div class="bento-card glass glow-border rounded-3xl p-8 flex flex-col justify-end min-h-[380px] relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-48 h-48 bg-copper/5 rounded-full blur-3xl -mr-20 -mt-20 transition-all duration-700 group-hover:bg-copper/10"></div>
+                <div class="relative z-10">
+                    <div class="w-10 h-10 rounded-full border border-copper/30 flex items-center justify-center mb-6">
+                        <div class="w-2 h-2 rounded-full bg-copper animate-pulse"></div>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3 text-white">Automação</h3>
+                    <p class="font-sans text-[11px] uppercase tracking-widest opacity-60 leading-tight">Controle inteligente e segurança integrada para residências de luxo com motores de alta performance.</p>
+                </div>
+            </div>
+            <!-- Bento 3 -->
+            <div class="bento-card glass glow-border rounded-3xl p-8 flex flex-col justify-end min-h-[380px] relative overflow-hidden group">
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-copper/5 rounded-full blur-3xl -ml-20 -mb-20 transition-all duration-700 group-hover:bg-copper/10"></div>
+                <div class="relative z-10">
+                    <div class="w-10 h-10 rounded-full border border-copper/30 flex items-center justify-center mb-6">
+                        <div class="w-2 h-2 rounded-full bg-copper animate-pulse"></div>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3 text-white">Sob Medida</h3>
+                    <p class="font-sans text-[11px] uppercase tracking-widest opacity-60 leading-tight">Desenhamos soluções únicas. O básico não faz parte do nosso catálogo. Cada peça é moldada ao seu ambiente.</p>
+                </div>
+            </div>
+            <!-- Bento 4 -->
+            <div class="bento-card glass glow-border rounded-3xl p-8 md:col-span-2 flex flex-col justify-end min-h-[380px] relative overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/d/1lPc73ohob1w9j1pTXlphww0v_0H2BeSP" alt="Manutenção e Solda" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-1000 group-hover:scale-105" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=download&amp;id=1lPc73ohob1w9j1pTXlphww0v_0H2BeSP';">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-transparent"></div>
+                <div class="relative z-10">
+                    <div class="w-10 h-10 rounded-full border border-copper/30 flex items-center justify-center mb-6">
+                        <div class="w-2 h-2 rounded-full bg-copper animate-pulse"></div>
+                    </div>
+                    <h3 class="font-display text-3xl mb-3 text-white">Solda Fina</h3>
+                    <p class="font-sans text-[11px] uppercase tracking-widest opacity-60 leading-relaxed max-w-md">Alta precisão geométrica. Restauro de peças de luxo com acabamento invisível, preservando a integridade original.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-32 px-6 md:px-12 bg-surface relative" id="prova-social">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-copper/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 section-header">
+                <div class="text-center mb-4">
+                    <div class="text-4xl text-gradient font-display font-bold">5.0</div>
+                    <div class="flex justify-center items-center gap-1 mb-2">
+                         <span class="text-[#c5a059] text-xs">★★★★★</span>
+                    </div>
+                    <p class="font-sans text-[11px] uppercase tracking-wider">Satisfação Total<br/><span class="opacity-50 font-normal capitalize">Google Maps Verified</span></p>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl text-white mb-6">Nossas <span class="italic font-normal text-copper">Avaliações</span></h2>
+                <p class="font-sans text-gray-400 text-sm">Aprovado por quem não enxerga margem para erros.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card glass p-10 rounded-3xl glow-border flex flex-col justify-between min-h-[320px]">
+                    <div>
+                        <i class="ph-fill ph-quotes text-5xl text-copper/20 mb-6 block"></i>
+                        <p class="font-sans text-base text-gray-300 italic mb-8">"Contratei a Zorzenon para a fachada metálica e automação do portão da minha casa. O nível de detalhes na solda e a pontualidade foram fora do comum. Resultado estético luxuoso."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <div class="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-copper font-display text-lg border border-[#c5a059]/30 shadow-inner">RM</div>
+                        <div>
+                            <h4 class="font-display text-white text-md">Ricardo Moreira</h4>
+                            <p class="text-[9px] uppercase tracking-widest text-[#c5a059] font-sans mt-1">Projeto Residencial</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card glass p-10 rounded-3xl glow-border relative md:-translate-y-6 flex flex-col justify-between min-h-[320px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-copper/5 to-transparent rounded-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <i class="ph-fill ph-quotes text-5xl text-copper/20 mb-6 block"></i>
+                        <p class="font-sans text-base text-gray-300 italic mb-8">"Indico a Zorzenon para todos os meus projetos de alto padrão. Eles não apenas executam, mas entendem a linguagem do design arquitetônico. A solda é invisível e o acabamento perfeito."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-auto relative z-10">
+                        <div class="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-copper font-display text-lg border border-[#c5a059]/30 shadow-inner">CA</div>
+                        <div>
+                            <h4 class="font-display text-white text-md">Camila Albuquerque</h4>
+                            <p class="text-[9px] uppercase tracking-widest text-[#c5a059] font-sans mt-1">Arquiteta</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card glass p-10 rounded-3xl glow-border flex flex-col justify-between min-h-[320px]">
+                    <div>
+                        <i class="ph-fill ph-quotes text-5xl text-copper/20 mb-6 block"></i>
+                        <p class="font-sans text-base text-gray-300 italic mb-8">"Serviço cirúrgico e de extrema capacidade técnica. Diferente de outras serralherias, a equipe trabalha fardada, entrega no prazo e deixa o ambiente limpo. Recomendo de olhos fechados."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <div class="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-copper font-display text-lg border border-[#c5a059]/30 shadow-inner">JP</div>
+                        <div>
+                            <h4 class="font-display text-white text-md">João Pedro Diniz</h4>
+                            <p class="text-[9px] uppercase tracking-widest text-[#c5a059] font-sans mt-1">Empresário Comercial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-dark/90 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1542451313056-b7c8e626645f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" class="w-full h-full object-cover opacity-30 blur-sm">
+        </div>
+        <div class="relative z-20 max-w-4xl mx-auto text-center glass p-12 md:p-20 rounded-2xl shadow-2xl border border-[#c5a059]/10">
+            <p class="font-sans text-[9px] uppercase tracking-[0.3em] text-[#c5a059] mb-4">Solicite agora</p>
+            <h2 class="font-display text-4xl md:text-5xl text-white mb-6">Pronto para elevar o seu projeto?</h2>
+            <p class="font-sans text-gray-400 mb-10 text-sm leading-relaxed max-w-xl mx-auto">Agende uma consultoria técnica exclusiva e receba uma proposta orçamentária sob medida para sua residência ou empresa.</p>
+            <a href="https://wa.me/" class="inline-flex items-center justify-center px-10 py-5 font-sans font-semibold text-[11px] uppercase tracking-widest text-black transition-all duration-300 bg-[#c5a059] rounded-full hover:bg-white scale-100 hover:scale-105">
+                <i class="ph-fill ph-whatsapp-logo mr-3 text-xl"></i> Direct WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-24 px-6 md:px-12 relative overflow-hidden bg-dark border-t border-[#c5a059]/10" id="localizacao">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 section-header">
+                <p class="font-sans text-[10px] uppercase tracking-[0.4em] text-[#c5a059] mb-4">Sede e Fábrica</p>
+                <h2 class="font-display text-4xl md:text-5xl text-white mb-6">Nossa <span class="italic font-normal text-copper">Localização</span></h2>
+                <p class="font-sans text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">Rua João Reffo, 1652 - Santa Felicidade, Curitiba - PR, 82410-000</p>
+            </div>
+            <div class="w-full h-[450px] rounded-2xl overflow-hidden glass border border-[#c5a059]/20 relative z-10 transition-transform duration-500 hover:border-[#c5a059]/50 shadow-2xl">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Rua%20Jo%C3%A3o%20Reffo,%201652%20-%20Santa%20Felicidade,%20Curitiba%20-%20PR,%2082410-000&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(85%) contrast(90%) sepia(20%);" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 flex flex-col items-center justify-center gap-6 font-sans text-[9px] uppercase tracking-widest opacity-60 border-t border-[#c5a059]/20 bg-[#0a0a0c]">
+        <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-8">
+            <a href="https://www.instagram.com/serralheria.zorzenon" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-[#c5a059] transition-colors">
+                <i class="ph ph-instagram-logo text-sm leading-none"></i>
+                <span class="mt-[2px]">Instagram</span>
+            </a>
+            <a href="#" class="hover:text-[#c5a059] transition-colors">LinkedIn</a>
+            <a href="#" class="hover:text-[#c5a059] transition-colors">Portfólio Digital</a>
+        </div>
+        <div class="text-center">© 2026 Serraria Zorzenon • Todos os Direitos Reservados</div>
+    </footer>
+
+    <!-- Scripts GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Initial loading animation
+            const heroTl = gsap.timeline();
+            
+            heroTl.fromTo('.hero-badge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.2 })
+                  .fromTo('.hero-text', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' }, '-=0.6')
+                  .fromTo('.hero-sub', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.8')
+                  .fromTo('.hero-btn-container', { y: 20, opacity: 0 }, { y:0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+                  .fromTo('header', { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }, '-=1');
+
+            // Parallax Hero BG
+            gsap.to('#hero-bg', {
+                yPercent: 20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero-text',
+                    start: 'top center',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Header Glass effect on scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('glass', 'border-b', 'border-[#c5a059]/30');
+                    header.classList.remove('border-transparent');
+                } else {
+                    header.classList.remove('glass', 'border-b', 'border-[#c5a059]/30');
+                    header.classList.add('border-transparent');
+                }
+            });
+
+            // Standard Section Headers
+            gsap.utils.toArray('.section-header').forEach(header => {
+                gsap.fromTo(header, 
+                    { y: 40, opacity: 0 },
+                    {
+                        scrollTrigger: { trigger: header, start: 'top 85%' },
+                        y: 0, opacity: 1, duration: 1, ease: 'power3.out'
+                    }
+                );
+            });
+
+            // Bento Cards stagger
+            gsap.fromTo('.bento-card',
+                { y: 60, opacity: 0 },
+                {
+                    scrollTrigger: { trigger: '#diferenciais', start: 'top 75%' },
+                    y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out'
+                }
+            );
+
+            // Testimonial Cards stagger
+            gsap.fromTo('.testimonial-card',
+                { y: 60, opacity: 0 },
+                {
+                    scrollTrigger: { trigger: '#prova-social', start: 'top 75%' },
+                    y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out'
+                }
+            );
+        });
+    </script>
+
+    <!-- Widget Flutuante WhatsApp -->
+    <a href="https://wa.me/55041991152193" target="_blank" rel="noopener" class="wa-float wa-pulse" aria-label="Fale conosco no WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- Universal CTA WhatsApp Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const TARGET_URL = 'https://wa.me/55041991152193';
+            
+            // Seletores focados em botões de CTA convertíveis e links disfarçados de botões
+            const ctaSelectors = [
+                'a.inline-flex',             // Botões CTA generalizados
+                'a.px-6', 'a.px-8', 'a.px-10', // Padrões utilitários de padding (como botão do Hero e Header)
+                'button',                    // Tags de botão nativas (se houver)
+                '.bento-card span.underline' // 'WhatsApp Direct' do módulo Bento Grid
+            ];
+            
+            const buttonsConfig = document.querySelectorAll(ctaSelectors.join(', '));
+            
+            buttonsConfig.forEach(button => {
+                // Se a tag principal for âncora, nós sobrescrevemos o HREF.
+                if (button.tagName === 'A') {
+                    button.href = TARGET_URL;
+                    button.target = "_blank";
+                    button.rel = "noopener noreferrer";
+                } 
+                // Se for um <span> clicável ou tag <button>, criamos evento JS.
+                else {
+                    button.style.cursor = 'pointer';
+                    button.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        window.open(TARGET_URL, '_blank', 'noopener,noreferrer');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
